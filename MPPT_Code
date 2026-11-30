@@ -1,0 +1,27 @@
+
+//Maximum Power Point Tracking Code 
+
+
+function D = PO_MPPT(Vpv, Ipv)
+
+persistent Pprev Dprev direction
+
+if isempty(Pprev)
+    Pprev = 0;
+    Dprev = 0.40;
+    direction = 1;
+end
+
+P = max(Vpv,0) * max(Ipv,0);
+step = 0.002;
+
+if P < Pprev
+    direction = -direction;
+end
+
+D = min(max(Dprev + direction*step, 0.05), 0.85);
+
+Pprev = P;
+Dprev = D;
+
+end
